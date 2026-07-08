@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actitud Sentido de Vida | Danny Mosquera</title>
+<meta name="description" content="Encuentra el sentido de tu vida y crea una vida con paz, propósito y bienestar. Acompañamiento con el método V.I.D.A. CON SENTIDO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0a0a09;
+    --black-soft: #121210;
+    --gold: #C9A84C;
+    --gold-soft: #d9c384;
+    --green: #3D6B5A;
+    --green-soft: #4f8672;
+    --cream: #EFE9DC;
+    --cream-dim: #b8b2a4;
+    --line: rgba(201,168,76,0.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black); color:var(--cream); font-family:'Jost', sans-serif; font-weight:300; overflow-x:hidden;}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond', serif; font-weight:500; letter-spacing:0.01em;}
+  a{color:inherit; text-decoration:none;}
+  .container{max-width:900px; margin:0 auto; padding:0 28px;}
+  section{position:relative; padding:110px 0;}
+  .divider{
+    max-width:900px; margin:0 auto; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+  }
+  .bg-veins{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.5;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 10%, rgba(61,107,90,0.18), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 90% 85%, rgba(201,168,76,0.10), transparent 60%);
+  }
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 28px;
+    background:linear-gradient(to bottom, rgba(10,10,9,0.92), rgba(10,10,9,0));
+  }
+  .logo{font-family:'Cormorant Garamond',serif; font-size:1.3rem; letter-spacing:0.06em; color:var(--gold-soft);}
+  .logo span{color:var(--cream);}
+
+  .btn{
+    padding:17px 36px; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase;
+    border-radius:2px; transition:all .35s ease; cursor:pointer; border:1px solid transparent;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-gold{background:var(--gold); color:var(--black);}
+  .btn-gold:hover{background:var(--gold-soft); transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  /* HERO */
+  .hero{min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:150px 28px 90px;}
+  .eyebrow{font-size:0.78rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--green-soft); margin-bottom:30px; display:flex; align-items:center; gap:14px;}
+  .eyebrow::before,.eyebrow::after{content:''; width:34px; height:1px; background:var(--green-soft); opacity:0.6;}
+  .hero h1{font-size:clamp(2.3rem, 6vw, 4rem); line-height:1.15; max-width:18ch; color:var(--cream);}
+  .hero-sub{font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(1.1rem,2.4vw,1.5rem); color:var(--cream-dim); max-width:40ch; margin:28px 0 0; line-height:1.6;}
+  .hero-body{max-width:46ch; margin:36px 0 46px; color:var(--cream-dim); line-height:1.9; font-size:1rem;}
+  .hero-body strong{color:var(--cream); font-weight:400;}
+  .scroll-cue{position:absolute; bottom:34px; left:50%; transform:translateX(-50%); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream-dim); display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .scroll-line{width:1px; height:34px; background:linear-gradient(var(--gold), transparent); animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  .sec-eyebrow{font-size:0.76rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:16px; text-align:center;}
+  .sec-head{max-width:640px; margin:0 auto 60px; text-align:center;}
+  .sec-head h2{font-size:clamp(1.9rem,4.2vw,2.7rem); color:var(--cream); line-height:1.18;}
+  .sec-head p{margin-top:18px; color:var(--cream-dim); font-size:1.02rem; line-height:1.75;}
+
+  /* PAIN POINTS */
+  .pain-list{max-width:620px; margin:0 auto; display:flex; flex-direction:column; gap:0;}
+  .pain-item{display:flex; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); align-items:flex-start;}
+  .pain-item:first-child{border-top:1px solid var(--line);}
+  .pain-mark{color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:1.5rem; line-height:1.4;}
+  .pain-item p{color:var(--cream-dim); font-size:1.02rem; line-height:1.6; padding-top:2px;}
+  .pain-close{text-align:center; margin-top:44px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--cream); max-width:44ch; margin-left:auto; margin-right:auto;}
+
+  /* IMAGINE */
+  .imagine{background:var(--black-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .imagine-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 40px; max-width:760px; margin:0 auto;}
+  .imagine-item{display:flex; gap:14px; align-items:flex-start; padding:14px 0;}
+  .imagine-num{width:6px; height:6px; border-radius:50%; background:var(--gold); margin-top:9px; flex-shrink:0;}
+  .imagine-item p{color:var(--cream-dim); font-size:0.98rem; line-height:1.6;}
+
+  /* METODO */
+  .vidas-path{max-width:760px; margin:0 auto;}
+  .vidas-row{display:grid; grid-template-columns:80px 1fr; gap:30px; padding:34px 0; border-bottom:1px solid var(--line);}
+  .vidas-row:last-child{border-bottom:none;}
+  .vidas-letter{font-family:'Cormorant Garamond', serif; font-size:3.2rem; color:var(--green-soft); line-height:1; font-weight:500;}
+  .vidas-word{font-size:1.3rem; color:var(--cream); margin-bottom:8px;}
+  .vidas-word span{color:var(--gold-soft); font-style:italic; font-family:'Cormorant Garamond',serif;}
+  .vidas-desc{color:var(--cream-dim); font-size:0.96rem; line-height:1.75; max-width:58ch;}
+  .metodo-name{text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:var(--gold-soft); margin-top:50px; letter-spacing:0.02em;}
+
+  /* OBTENDRAS */
+  .obtendras{background:var(--black-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .obt-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px; max-width:820px; margin:0 auto; background:var(--line);}
+  .obt-item{background:var(--black-soft); padding:26px 30px; display:flex; gap:16px; align-items:center;}
+  .obt-check{color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:1.4rem; flex-shrink:0;}
+  .obt-item p{color:var(--cream-dim); font-size:0.96rem; line-height:1.5;}
+
+  /* SOBRE MI */
+  .bio-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px; align-items:start; max-width:960px; margin:0 auto;}
+  .bio-mark{font-family:'Cormorant Garamond', serif; font-size:5rem; color:var(--gold); line-height:1; opacity:0.85;}
+  .bio-quote{font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.35rem; color:var(--cream); line-height:1.5; border-left:2px solid var(--green); padding-left:24px; margin:18px 0 28px;}
+  .bio-cred{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px;}
+  .cred-chip{font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; border:1px solid var(--line); padding:8px 16px; border-radius:20px; color:var(--gold-soft);}
+  .bio h2{font-size:clamp(1.7rem,3.4vw,2.3rem); color:var(--cream); margin-bottom:22px; line-height:1.22; text-align:left;}
+  .bio p{color:var(--cream-dim); line-height:1.85; margin-bottom:16px; font-size:0.98rem;}
+  .bio-mission{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; color:var(--gold-soft); margin-top:24px;}
+
+  /* ENFOQUE */
+  .enfoque-tags{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; max-width:700px; margin:0 auto;}
+  .enfoque-tag{border:1px solid var(--line); padding:14px 26px; font-size:0.9rem; color:var(--cream); border-radius:2px; transition:border-color .3s, color .3s;}
+  .enfoque-tag:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  /* SERVICIOS */
+  .serv-list{max-width:700px; margin:0 auto; display:flex; flex-direction:column;}
+  .serv-row{display:flex; justify-content:space-between; align-items:center; padding:26px 0; border-bottom:1px solid var(--line);}
+  .serv-row:first-child{border-top:1px solid var(--line);}
+  .serv-row h3{font-size:1.35rem; color:var(--cream); font-weight:500;}
+  .serv-arrow{color:var(--gold); font-size:1.1rem;}
+
+  /* TESTIMONIOS */
+  .testi-box{max-width:600px; margin:0 auto; text-align:center; border:1px solid var(--line); padding:50px 40px; border-radius:2px;}
+  .testi-box p{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; color:var(--cream-dim); line-height:1.6;}
+
+  /* FAQ */
+  .faq-list{max-width:700px; margin:0 auto; display:flex; flex-direction:column; gap:0;}
+  .faq-item{border-bottom:1px solid var(--line); padding:26px 0;}
+  .faq-item:first-child{border-top:1px solid var(--line);}
+  .faq-item h3{font-size:1.1rem; color:var(--gold-soft); font-weight:500; margin-bottom:10px; font-family:'Jost',sans-serif; letter-spacing:0.01em;}
+  .faq-item p{color:var(--cream-dim); font-size:0.96rem; line-height:1.7;}
+
+  /* CTA FINAL */
+  .cta-final{text-align:center; background:var(--black-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .cta-final h2{font-size:clamp(1.9rem,4vw,2.6rem); color:var(--cream); max-width:20ch; margin:0 auto 20px;}
+  .cta-final p{color:var(--cream-dim); font-size:1rem; margin-bottom:40px;}
+
+  /* SIGUEME */
+  .sigueme{text-align:center;}
+  .social-row{display:flex; gap:34px; justify-content:center; flex-wrap:wrap; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; margin-top:10px;}
+  .social-row a{color:var(--cream-dim); transition:color .3s; padding-bottom:4px; border-bottom:1px solid transparent;}
+  .social-row a:hover{color:var(--gold-soft); border-color:var(--gold-soft);}
+
+  footer{padding:50px 28px 40px; text-align:center; border-top:1px solid var(--line);}
+  footer .serif{color:var(--gold-soft); font-style:italic; font-size:1.15rem;}
+  footer .copy{font-size:0.76rem; color:var(--cream-dim); margin-top:16px;}
+
+  @media (max-width: 760px){
+    .bio-grid{grid-template-columns:1fr; gap:36px;}
+    .imagine-grid, .obt-grid{grid-template-columns:1fr;}
+    .vidas-row{grid-template-columns:52px 1fr;}
+    .vidas-letter{font-size:2.2rem;}
+    .serv-row{flex-direction:row;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .scroll-line{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-veins"></div>
+
+<nav>
+  <div class="logo">Actitud <span>Sentido de Vida</span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Actitud Sentido de Vida</div>
+  <h1>Encuentra el sentido de tu vida y crea una vida con paz, propósito y bienestar</h1>
+  <p class="hero-sub">Hay momentos en los que la vida parece perder dirección.</p>
+  <div class="hero-body">
+    Cumples con tus responsabilidades, alcanzas metas y continúas sintiendo que falta algo. Ese vacío no se llena con más dinero, más trabajo o más reconocimiento. <strong>Se llena cuando descubres quién eres, cuál es tu propósito y cómo vivir de acuerdo con tus valores.</strong>
+    <br><br>Te acompaño en ese proceso.
+  </div>
+  <a href="#agenda" class="btn btn-gold">Quiero agendar mi primera sesión</a>
+  <div class="scroll-cue"><span>Descubre más</span><span class="scroll-line"></span></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAIN POINTS -->
+<section id="identificas">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Reflexiona</div>
+      <h2>¿Te identificas con alguna de estas situaciones?</h2>
+    </div>
+    <div class="pain-list">
+      <div class="pain-item"><span class="pain-mark">&mdash;</span><p>Sientes que tu trabajo ya no te motiva.</p></div>
+      <div class="pain-item"><span class="pain-mark">&mdash;</span><p>Has logrado objetivos y aun así no experimentas satisfacción.</p></div>
+      <div class="pain-item"><span class="pain-mark">&mdash;</span><p>Te cuesta tomar decisiones importantes.</p></div>
+      <div class="pain-item"><span class="pain-mark">&mdash;</span><p>Deseas un cambio, pero no sabes por dónde empezar.</p></div>
+      <div class="pain-item"><span class="pain-mark">&mdash;</span><p>Quieres construir una vida con mayor equilibrio.</p></div>
+      <div class="pain-item"><span class="pain-mark">&mdash;</span><p>Buscas paz interior y claridad para tu futuro.</p></div>
+    </div>
+    <p class="pain-close">Si respondiste sí a una o varias de estas preguntas, este proceso fue diseñado para ti.</p>
+  </div>
+</section>
+
+<!-- IMAGINA -->
+<section class="imagine">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">El destino</div>
+      <h2>Imagina vivir de esta manera</h2>
+    </div>
+    <div class="imagine-grid">
+      <div class="imagine-item"><span class="imagine-num"></span><p>Levantarte cada mañana con una dirección clara.</p></div>
+      <div class="imagine-item"><span class="imagine-num"></span><p>Tomar decisiones alineadas con tus valores.</p></div>
+      <div class="imagine-item"><span class="imagine-num"></span><p>Construir relaciones más sanas.</p></div>
+      <div class="imagine-item"><span class="imagine-num"></span><p>Disfrutar más del presente.</p></div>
+      <div class="imagine-item"><span class="imagine-num"></span><p>Reducir la ansiedad generada por la incertidumbre.</p></div>
+      <div class="imagine-item"><span class="imagine-num"></span><p>Desarrollar una paz interior que no dependa de las circunstancias.</p></div>
+      <div class="imagine-item" style="grid-column:1/-1; justify-content:center;"><span class="imagine-num"></span><p>Crear una vida con propósito.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METODO -->
+<section id="metodo">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">El proceso</div>
+      <h2>Conoce el método V.I.D.A. CON SENTIDO</h2>
+      <p>Un proceso de acompañamiento diseñado para ayudarte a construir una vida con mayor claridad y coherencia.</p>
+    </div>
+    <div class="vidas-path">
+      <div class="vidas-row">
+        <div class="vidas-letter">V</div>
+        <div>
+          <div class="vidas-word"><span>Ver</span></div>
+          <p class="vidas-desc">Comprender tu historia, tus creencias, tus fortalezas y aquello que está limitando tu crecimiento.</p>
+        </div>
+      </div>
+      <div class="vidas-row">
+        <div class="vidas-letter">I</div>
+        <div>
+          <div class="vidas-word"><span>Identificar</span></div>
+          <p class="vidas-desc">Descubrir tu propósito, tus talentos y los valores que darán dirección a tu vida.</p>
+        </div>
+      </div>
+      <div class="vidas-row">
+        <div class="vidas-letter">D</div>
+        <div>
+          <div class="vidas-word"><span>Diseñar</span></div>
+          <p class="vidas-desc">Crear un plan práctico para alinear tus decisiones, relaciones, trabajo, salud y proyectos personales.</p>
+        </div>
+      </div>
+      <div class="vidas-row">
+        <div class="vidas-letter">A</div>
+        <div>
+          <div class="vidas-word"><span>Actuar</span></div>
+          <p class="vidas-desc">Convertir ese plan en hábitos y acciones sostenibles para vivir con sentido cada día.</p>
+        </div>
+      </div>
+    </div>
+    <p class="metodo-name">V.I.D.A. CON SENTIDO</p>
+  </div>
+</section>
+
+<!-- OBTENDRAS -->
+<section class="obtendras">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Resultados</div>
+      <h2>Lo que obtendrás</h2>
+    </div>
+    <div class="obt-grid">
+      <div class="obt-item"><span class="obt-check">✓</span><p>Claridad sobre el rumbo de tu vida.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Un propósito definido.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Herramientas para gestionar emociones.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Mayor confianza para tomar decisiones.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Un plan personal de crecimiento.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Hábitos alineados con tus objetivos.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Más paz y equilibrio.</p></div>
+      <div class="obt-item"><span class="obt-check">✓</span><p>Una visión de largo plazo para construir la vida que deseas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MI -->
+<section id="sobre-mi">
+  <div class="container">
+    <div class="bio-grid">
+      <div>
+        <div class="bio-mark">&ldquo;</div>
+        <p class="bio-quote">El éxito profesional no garantiza una vida plena. Esa fue la lección que me llevó a construir este acompañamiento.</p>
+        <div class="bio-cred">
+          <span class="cred-chip">+20 años de experiencia</span>
+          <span class="cred-chip">Ingeniero Agroindustrial</span>
+          <span class="cred-chip">Popayán, Colombia</span>
+        </div>
+      </div>
+      <div class="bio">
+        <div class="sec-eyebrow" style="text-align:left;">Sobre mí</div>
+        <h2>Soy Danny Mosquera</h2>
+        <p>Ingeniero Agroindustrial con más de veinte años de experiencia liderando proyectos, emprendimientos y procesos de formación.</p>
+        <p>Durante años comprendí que el éxito profesional no garantiza una vida plena. Esa experiencia me llevó a estudiar y desarrollar un enfoque centrado en el propósito, el crecimiento personal y la construcción de una vida con sentido.</p>
+        <p>Hoy acompaño a personas que desean recuperar la dirección de su vida y avanzar con claridad.</p>
+        <p class="bio-mission">Mi misión es sencilla. Que encuentres el sentido de la tuya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENFOQUE -->
+<section id="enfoque" style="background:var(--black-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Fundamentos</div>
+      <h2>Mi enfoque integra conocimientos de</h2>
+    </div>
+    <div class="enfoque-tags">
+      <span class="enfoque-tag">Logoterapia</span>
+      <span class="enfoque-tag">Psicología positiva</span>
+      <span class="enfoque-tag">Ikigai</span>
+      <span class="enfoque-tag">Fortalezas del carácter</span>
+      <span class="enfoque-tag">Inteligencias múltiples</span>
+      <span class="enfoque-tag">Hábitos de alto desempeño</span>
+      <span class="enfoque-tag">Desarrollo humano</span>
+      <span class="enfoque-tag">Coaching de propósito</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Acompañamiento</div>
+      <h2>Servicios</h2>
+    </div>
+    <div class="serv-list">
+      <div class="serv-row"><h3>Sesión de diagnóstico</h3><span class="serv-arrow">→</span></div>
+      <div class="serv-row"><h3>Coaching individual</h3><span class="serv-arrow">→</span></div>
+      <div class="serv-row"><h3>Programa V.I.D.A. CON SENTIDO</h3><span class="serv-arrow">→</span></div>
+      <div class="serv-row"><h3>Conferencias</h3><span class="serv-arrow">→</span></div>
+      <div class="serv-row"><h3>Talleres</h3><span class="serv-arrow">→</span></div>
+      <div class="serv-row"><h3>Mentoría para emprendedores con propósito</h3><span class="serv-arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" style="background:var(--black-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Historias</div>
+      <h2>Lo que dicen quienes han trabajado conmigo</h2>
+    </div>
+    <div class="testi-box">
+      <p>"Próximamente conocerás aquí historias reales de personas que encontraron una nueva dirección para su vida."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Dudas frecuentes</div>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>¿Cuánto dura el proceso?</h3>
+        <p>Depende de tus objetivos. En la sesión inicial construiremos un plan personalizado.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Las sesiones son virtuales?</h3>
+        <p>Sí. Puedes participar desde cualquier lugar del mundo.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Necesito experiencia previa?</h3>
+        <p>No. El proceso está diseñado para cualquier persona que quiera crecer y encontrar mayor claridad.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Qué sucede en la primera sesión?</h3>
+        <p>Analizaremos tu situación actual, tus objetivos y definiremos el camino más adecuado para ti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="agenda">
+  <div class="container">
+    <h2>Agenda tu primera sesión</h2>
+    <p>Tu vida cambia cuando comienzas a tomar decisiones con sentido.<br>Este puede ser el primer paso.</p>
+    <a href="https://wa.me/573144124373" class="btn btn-gold" target="_blank" rel="noopener">Agenda tu sesión</a>
+  </div>
+</section>
+
+<!-- SIGUEME -->
+<section class="sigueme">
+  <div class="container">
+    <div class="sec-eyebrow">Conecta conmigo</div>
+    <h2 style="font-size:clamp(1.6rem,3.4vw,2.1rem); color:var(--cream);">Sígueme</h2>
+    <div class="social-row">
+      <a href="https://www.instagram.com/actitudsentidodevida" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1H5pRntuJf/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/in/dannycmosquerag" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/573144124373" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:hola@actitudsentidodevida.com">Correo electrónico</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="serif">"Mi sentido de vida es que le encuentres sentido a la tuya."</p>
+  <p class="copy">© 2026 Actitud Sentido de Vida &mdash; Danny Mosquera, Popayán, Colombia</p>
+</footer>
+
+</body>
+</html>
